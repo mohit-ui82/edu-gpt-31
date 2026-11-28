@@ -342,6 +342,31 @@ function showBook(id){
   setText("officialBtn",t.official);
   setText("studyHeading",t.study);
   setText("studyDescription",t.studydesc);
+  if(id==="math" && currentClass===9){
+  document.getElementById("studyDescription").innerHTML += `
+    <hr>
+    <h2>Chapter 1: Number Systems</h2>
+    <h3>संख्या पद्धति | Number Systems</h3>
+
+    <h3>Natural Numbers | प्राकृतिक संख्याएँ</h3>
+    <p>Hindi: 1, 2, 3, 4... प्राकृतिक संख्याएँ हैं।</p>
+    <p>English: 1, 2, 3, 4... are natural numbers.</p>
+
+    <h3>Whole Numbers | पूर्ण संख्याएँ</h3>
+    <p>Hindi: 0, 1, 2, 3... पूर्ण संख्याएँ हैं।</p>
+    <p>English: 0, 1, 2, 3... are whole numbers.</p>
+
+    <h3>Integers | पूर्णांक</h3>
+    <p>Hindi: ऋणात्मक, शून्य और धनात्मक पूर्ण संख्याएँ पूर्णांक हैं।</p>
+    <p>English: Negative numbers, zero and positive whole numbers are integers.</p>
+
+    <h3>Rational Numbers | परिमेय संख्याएँ</h3>
+    <p>p/q, जहाँ q ≠ 0।</p>
+
+    <h3>Irrational Numbers | अपरिमेय संख्याएँ</h3>
+    <p>√2, √3 और π इसके उदाहरण हैं।</p>
+  `;
+  }
 }
 
 function searchItems(){
