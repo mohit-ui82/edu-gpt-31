@@ -4,39 +4,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EDU-GPT 3.1 | Study App</title>
+<title>EDU-GPT 3.1 | Smart Study App</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   font-family:Arial,sans-serif;
-  background:#f4f5fb;
-  color:#20243a;
+  background:#f4f5fc;color:#20243a;
 }
 header{
-  background:linear-gradient(120deg,#5428bb,#8955e9);
+  background:linear-gradient(130deg,#4923ad,#8955ed);
   color:white;padding:24px 18px;
   border-radius:0 0 25px 25px;
 }
-.top{display:flex;justify-content:space-between;align-items:center}
+.top{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;
+}
 .logo{font-size:23px;font-weight:bold}
-.tag{font-size:12px;opacity:.85;margin-top:6px}
-.hero{margin-top:28px}
+.tag{font-size:11px;margin-top:6px;opacity:.85}
+.lang{
+  background:white;color:#5428bb;
+  border:0;padding:10px;border-radius:10px;
+  font-weight:bold;
+}
+.hero{margin-top:27px}
 .hero h2{font-size:25px;margin-bottom:8px}
 .hero p{font-size:14px;opacity:.9}
-main{padding:18px;max-width:850px;margin:auto}
+main{max-width:900px;margin:auto;padding:18px}
 .search{
   width:100%;padding:15px;border:0;
   border-radius:13px;background:white;
+  font-size:15px;outline:none;
   box-shadow:0 3px 15px #0000000c;
-  font-size:15px;outline:none;margin-bottom:22px;
+  margin-bottom:20px;
 }
-.section-title{font-size:19px;margin:20px 0 13px}
-.classes{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.heading{font-size:19px;margin:20px 0 13px}
+.classes,.subjects,.features{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:13px;
+}
 .class-card{
-  padding:20px;border-radius:17px;
-  color:white;cursor:pointer;
-  background:linear-gradient(135deg,#2865d9,#59a5f5);
+  padding:20px;border-radius:17px;color:white;
+  cursor:pointer;background:linear-gradient(135deg,#2865d9,#59a5f5);
   box-shadow:0 5px 15px #00000012;
 }
 .class-card:nth-child(2){
@@ -44,51 +54,34 @@ main{padding:18px;max-width:850px;margin:auto}
 }
 .class-card h3{font-size:22px;margin-bottom:7px}
 .class-card p{font-size:12px}
-.subjects{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:12px;
+.subject,.feature,.panel{
+  background:white;padding:17px;
+  border-radius:15px;
+  box-shadow:0 3px 12px #00000009;
 }
-.subject{
-  background:white;padding:17px 12px;
-  border-radius:15px;cursor:pointer;
-  border:1px solid #eee;
-  box-shadow:0 3px 12px #00000008;
+.subject{cursor:pointer;border:1px solid #eee}
+.subject .emoji,.feature .emoji{font-size:27px}
+.subject h3,.feature h3{font-size:15px;margin-top:10px}
+.subject p,.feature p{
+  font-size:12px;color:#777;margin-top:5px;
 }
-.subject .emoji{font-size:25px}
-.subject h3{font-size:15px;margin-top:10px}
-.subject p{font-size:12px;color:#777;margin-top:5px}
-.panel{
-  background:white;border-radius:17px;
-  padding:18px;margin-top:17px;
-  box-shadow:0 3px 15px #00000009;
-}
-button{
-  border:0;padding:11px 15px;
-  border-radius:10px;cursor:pointer;
-  background:#7041d5;color:white;
-  font-size:14px;margin:5px 3px 5px 0;
+button{cursor:pointer}
+.action{
+  border:0;background:#7041d5;color:white;
+  padding:12px 16px;border-radius:10px;
+  margin:7px 5px 7px 0;font-weight:bold;
 }
 .back{background:#e9e2fa;color:#5528a7}
-.chapter{
-  padding:14px;background:#f7f5fc;
-  border-radius:11px;margin-top:10px;
-  cursor:pointer;font-size:14px;
-}
-.chapter:hover{background:#eee7ff}
+.panel{margin-top:15px;line-height:1.7}
+.panel h3{margin-bottom:10px}
+.note{font-size:14px;color:#555;margin:12px 0}
 .hidden{display:none}
-.content{
-  line-height:1.7;font-size:15px;
-  margin-top:15px;white-space:pre-wrap;
+footer{
+  text-align:center;padding:25px;
+  color:#888;font-size:12px;
 }
-.option{
-  display:block;width:100%;text-align:left;
-  background:#f0ecfa;color:#30234d;
-  margin:9px 0;
-}
-.option:hover{background:#ded2fa}
-footer{text-align:center;padding:25px;color:#888;font-size:12px}
-@media(min-width:600px){
-  .subjects{grid-template-columns:repeat(3,1fr)}
+@media(min-width:650px){
+  .subjects,.features{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
@@ -101,88 +94,94 @@ footer{text-align:center;padding:25px;color:#888;font-size:12px}
       <div class="logo">🎓 EDU-GPT 3.1</div>
       <div class="tag">YOUR SMART LEARNING PARTNER</div>
     </div>
-    <div>📚</div>
+    <button class="lang" id="langBtn" onclick="toggleLanguage()">
+      English
+    </button>
   </div>
+
   <div class="hero">
-    <h2>Hello, Student! 👋</h2>
-    <p>Learn better. Practice smarter. Achieve more.</p>
+    <h2 id="welcome">नमस्ते विद्यार्थी! 👋</h2>
+    <p id="subtitle">बेहतर सीखें। नियमित अभ्यास करें। आगे बढ़ें।</p>
   </div>
 </header>
 
 <main>
 
 <input class="search" id="search"
-placeholder="🔍 Search subjects, chapters..."
+placeholder="🔍 विषय खोजें / Search subjects..."
 oninput="searchItems()">
 
 <section id="home">
-  <h2 class="section-title">Choose Your Class</h2>
+  <h2 class="heading" id="classHeading">अपनी कक्षा चुनें</h2>
+
   <div class="classes">
     <div class="class-card" onclick="selectClass(9)">
       <h3>Class 9</h3>
-      <p>Bihar Board · Study Material</p>
+      <p id="class9desc">बिहार बोर्ड अध्ययन सामग्री</p>
     </div>
+
     <div class="class-card" onclick="selectClass(10)">
       <h3>Class 10</h3>
-      <p>Bihar Board · Study Material</p>
+      <p id="class10desc">बिहार बोर्ड अध्ययन सामग्री</p>
     </div>
   </div>
 
-  <h2 class="section-title">Learning Features</h2>
-  <div class="subjects">
-    <div class="subject">
+  <h2 class="heading" id="featureHeading">Learning Features</h2>
+
+  <div class="features">
+    <div class="feature">
       <div class="emoji">📖</div>
-      <h3>Chapter Notes</h3>
-      <p>Study chapter-wise</p>
+      <h3 id="f1">Chapter Notes</h3>
+      <p id="f1d">अध्याय के अनुसार पढ़ाई</p>
     </div>
-    <div class="subject">
+    <div class="feature">
       <div class="emoji">❓</div>
-      <h3>Important Questions</h3>
-      <p>Prepare for exams</p>
+      <h3 id="f2">Important Questions</h3>
+      <p id="f2d">परीक्षा की तैयारी</p>
     </div>
-    <div class="subject">
+    <div class="feature">
       <div class="emoji">📝</div>
-      <h3>MCQ Practice</h3>
-      <p>Test your knowledge</p>
-    </div>
-    <div class="subject">
-      <div class="emoji">🎯</div>
-      <h3>Self Learning</h3>
-      <p>Improve every day</p>
+      <h3 id="f3">MCQ Practice</h3>
+      <p id="f3d">अपना ज्ञान जाँचें</p>
     </div>
   </div>
 </section>
 
 <section id="subjectsPage" class="hidden">
-  <button class="back" onclick="goHome()">← Back</button>
-  <h2 class="section-title" id="classTitle"></h2>
+  <button class="action back" onclick="goHome()" id="backHome">
+    ← Home
+  </button>
+  <h2 class="heading" id="subjectHeading"></h2>
   <div class="subjects" id="subjectList"></div>
 </section>
 
-<section id="chapterPage" class="hidden">
-  <button class="back" onclick="showSubjects()">← Subjects</button>
-  <h2 class="section-title" id="subjectTitle"></h2>
-  <div id="chapterList"></div>
-</section>
+<section id="bookPage" class="hidden">
+  <button class="action back" onclick="showSubjects()" id="backSubjects">
+    ← Subjects
+  </button>
 
-<section id="studyPage" class="hidden">
-  <button class="back" onclick="showChapters()">← Chapters</button>
-  <h2 class="section-title" id="studyTitle"></h2>
   <div class="panel">
-    <h3>📖 Chapter Notes</h3>
-    <div class="content" id="notes">
-      Study notes will be added here.
-    </div>
+    <h2 id="bookTitle">Subject</h2>
+    <p class="note" id="bookDescription"></p>
+
+    <h3 id="chapterHeading">Chapters and Textbook</h3>
+    <p class="note" id="chapterDescription">
+      आधिकारिक किताब में अध्यायों की सूची देखें।
+    </p>
+
+    <a href="https://scert.bihar.gov.in/textbooks"
+       target="_blank" rel="noopener">
+      <button class="action" id="officialBtn">
+        📚 Open Official Bihar Textbooks
+      </button>
+    </a>
   </div>
+
   <div class="panel">
-    <h3>❓ Important Questions</h3>
-    <div class="content" id="questions">
-      Important questions will be added here.
-    </div>
-  </div>
-  <div class="panel">
-    <h3>📝 Practice MCQ</h3>
-    <div id="quiz"></div>
+    <h3 id="studyHeading">Study Material</h3>
+    <p class="note" id="studyDescription">
+      Notes, important questions और MCQ सामग्री अगले updates में जोड़ी जाएगी।
+    </p>
   </div>
 </section>
 
@@ -190,31 +189,108 @@ oninput="searchItems()">
 
 <footer>
   EDU-GPT 3.1 · Learn Today, Lead Tomorrow 🚀
+  <br><br>
+  Bihar Board Study Platform
 </footer>
 
 <script>
-const subjects=[
-  {name:"Mathematics",icon:"📐"},
-  {name:"Science",icon:"🔬"},
-  {name:"Social Science",icon:"🌍"},
-  {name:"Hindi",icon:"📚"},
-  {name:"English",icon:"🔤"}
-];
 
-const chapters={
-  "Mathematics":["Number System","Polynomials","Coordinate Geometry","Linear Equations","Geometry"],
-  "Science":["Matter and Its Nature","Atoms and Molecules","Motion","Force and Laws of Motion","Life Processes"],
-  "Social Science":["History","Geography","Political Science","Economics"],
-  "Hindi":["गद्य खंड","पद्य खंड","व्याकरण","लेखन"],
-  "English":["Prose","Poetry","Grammar","Writing"]
-};
-
+let language="hi";
 let currentClass=9;
 let currentSubject="";
-let currentChapter="";
+
+const subjects=[
+  {id:"math",icon:"📐",hi:"गणित",en:"Mathematics"},
+  {id:"science",icon:"🔬",hi:"विज्ञान",en:"Science"},
+  {id:"social",icon:"🌍",hi:"सामाजिक विज्ञान",en:"Social Science"},
+  {id:"hindi",icon:"📚",hi:"हिंदी",en:"Hindi"},
+  {id:"english",icon:"🔤",hi:"अंग्रेजी",en:"English"},
+  {id:"sanskrit",icon:"📖",hi:"संस्कृत",en:"Sanskrit"}
+];
+
+const text={
+hi:{
+welcome:"नमस्ते विद्यार्थी! 👋",
+subtitle:"बेहतर सीखें। नियमित अभ्यास करें। आगे बढ़ें।",
+classHeading:"अपनी कक्षा चुनें",
+classdesc:"बिहार बोर्ड अध्ययन सामग्री",
+featureHeading:"सीखने की सुविधाएँ",
+f1:"अध्याय के नोट्स",f1d:"अध्याय के अनुसार पढ़ाई",
+f2:"महत्वपूर्ण प्रश्न",f2d:"परीक्षा की तैयारी",
+f3:"MCQ अभ्यास",f3d:"अपना ज्ञान जाँचें",
+search:"🔍 विषय खोजें...",
+back:"← वापस",
+bookdesc:"इस विषय की आधिकारिक किताब और अध्यायों की सूची देखें।",
+chapter:"अध्याय और पाठ्यपुस्तक",
+chapterdesc:"आधिकारिक किताब में अध्यायों की सूची देखें।",
+official:"📚 बिहार की आधिकारिक किताबें खोलें",
+study:"अध्ययन सामग्री",
+studydesc:"Notes, महत्वपूर्ण प्रश्न और MCQ सामग्री अगले updates में जोड़ी जाएगी।"
+},
+en:{
+welcome:"Hello, Student! 👋",
+subtitle:"Learn better. Practice regularly. Move forward.",
+classHeading:"Choose Your Class",
+classdesc:"Bihar Board Study Material",
+featureHeading:"Learning Features",
+f1:"Chapter Notes",f1d:"Study chapter-wise",
+f2:"Important Questions",f2d:"Prepare for exams",
+f3:"MCQ Practice",f3d:"Test your knowledge",
+search:"🔍 Search subjects...",
+back:"← Back",
+bookdesc:"Explore the official textbook and chapter list for this subject.",
+chapter:"Chapters and Textbook",
+chapterdesc:"View the chapter list in the official textbook.",
+official:"📚 Open Official Bihar Textbooks",
+study:"Study Material",
+studydesc:"Notes, important questions and MCQ content will be added in future updates."
+}
+};
+
+function setText(id,value){
+  document.getElementById(id).innerText=value;
+}
+
+function toggleLanguage(){
+  language=language==="hi"?"en":"hi";
+  const t=text[language];
+
+  document.getElementById("langBtn").innerText=
+    language==="hi"?"English":"हिंदी";
+
+  setText("welcome",t.welcome);
+  setText("subtitle",t.subtitle);
+  setText("classHeading",t.classHeading);
+  setText("class9desc",t.classdesc);
+  setText("class10desc",t.classdesc);
+  setText("featureHeading",t.featureHeading);
+  setText("f1",t.f1);
+  setText("f1d",t.f1d);
+  setText("f2",t.f2);
+  setText("f2d",t.f2d);
+  setText("f3",t.f3);
+  setText("f3d",t.f3d);
+
+  document.getElementById("search").placeholder=t.search;
+  setText("backHome",t.back);
+  setText("backSubjects",t.back);
+  setText("bookDescription",t.bookdesc);
+  setText("chapterHeading",t.chapter);
+  setText("chapterDescription",t.chapterdesc);
+  setText("officialBtn",t.official);
+  setText("studyHeading",t.study);
+  setText("studyDescription",t.studydesc);
+
+  if(!document.getElementById("subjectsPage").classList.contains("hidden")){
+    showSubjects();
+  }
+  if(!document.getElementById("bookPage").classList.contains("hidden")){
+    showBook(currentSubject);
+  }
+}
 
 function hideAll(){
-  ["home","subjectsPage","chapterPage","studyPage"].forEach(id=>{
+  ["home","subjectsPage","bookPage"].forEach(id=>{
     document.getElementById(id).classList.add("hidden");
   });
 }
@@ -232,71 +308,51 @@ function selectClass(n){
 function showSubjects(){
   hideAll();
   document.getElementById("subjectsPage").classList.remove("hidden");
-  document.getElementById("classTitle").innerText="Class "+currentClass+" Subjects";
-  document.getElementById("subjectList").innerHTML=subjects.map(s=>
-    `<div class="subject" onclick="selectSubject('${s.name}')">
-      <div class="emoji">${s.icon}</div>
-      <h3>${s.name}</h3>
-      <p>View chapters →</p>
-    </div>`
-  ).join("");
+
+  setText("subjectHeading",
+    (language==="hi"?"कक्षा ":"Class ")+currentClass+
+    (language==="hi"?" के विषय":" Subjects"));
+
+  document.getElementById("subjectList").innerHTML=
+    subjects.map(s=>`
+      <div class="subject" data-search="${s.hi} ${s.en}"
+           onclick="showBook('${s.id}')">
+        <div class="emoji">${s.icon}</div>
+        <h3>${language==="hi"?s.hi:s.en}</h3>
+        <p>${language==="hi"?"किताब देखें →":"View textbook →"}</p>
+      </div>
+    `).join("");
 }
 
-function selectSubject(name){
-  currentSubject=name;
+function showBook(id){
+  currentSubject=id;
+  const s=subjects.find(x=>x.id===id);
+  if(!s)return;
+
   hideAll();
-  document.getElementById("chapterPage").classList.remove("hidden");
-  document.getElementById("subjectTitle").innerText=name+" · Class "+currentClass;
-  document.getElementById("chapterList").innerHTML=
-    (chapters[name]||[]).map((ch,i)=>
-      `<div class="chapter" onclick="openChapter('${ch}')">
-        Chapter ${i+1}: ${ch} →
-      </div>`
-    ).join("");
-}
+  document.getElementById("bookPage").classList.remove("hidden");
 
-function showChapters(){
-  selectSubject(currentSubject);
-}
+  setText("bookTitle",
+    (language==="hi"?s.hi:s.en)+" · Class "+currentClass);
 
-function openChapter(ch){
-  currentChapter=ch;
-  hideAll();
-  document.getElementById("studyPage").classList.remove("hidden");
-  document.getElementById("studyTitle").innerText=ch;
-  document.getElementById("notes").innerText=
-    "Welcome to "+ch+".\\n\\nClass: "+currentClass+
-    "\\nSubject: "+currentSubject+
-    "\\n\\nChapter notes will be added in the next content update.";
-  document.getElementById("questions").innerText=
-    "Important questions for "+ch+" will be added here.";
-  showQuiz();
-}
-
-function showQuiz(){
-  const quiz=document.getElementById("quiz");
-  quiz.innerHTML=`
-    <p><b>Practice question:</b></p>
-    <p>What should you do after studying a chapter?</p>
-    <button class="option" onclick="checkAnswer(this,false)">A. Never revise</button>
-    <button class="option" onclick="checkAnswer(this,true)">B. Practice questions and revise</button>
-    <button class="option" onclick="checkAnswer(this,false)">C. Ignore the chapter</button>
-    <p id="result"></p>
-  `;
-}
-
-function checkAnswer(btn,correct){
-  document.getElementById("result").innerText=
-    correct?"✅ Correct answer!":"❌ Try again!";
+  const t=text[language];
+  setText("bookDescription",t.bookdesc);
+  setText("chapterHeading",t.chapter);
+  setText("chapterDescription",t.chapterdesc);
+  setText("officialBtn",t.official);
+  setText("studyHeading",t.study);
+  setText("studyDescription",t.studydesc);
 }
 
 function searchItems(){
-  let q=document.getElementById("search").value.toLowerCase();
-  document.querySelectorAll(".subject,.chapter").forEach(el=>{
-    el.style.display=el.innerText.toLowerCase().includes(q)?"":"none";
+  const q=document.getElementById("search").value.toLowerCase();
+
+  document.querySelectorAll(".subject").forEach(el=>{
+    el.style.display=
+      el.dataset.search.toLowerCase().includes(q)?"":"none";
   });
 }
-</script>
 
+</script>
 </body>
 </html>
