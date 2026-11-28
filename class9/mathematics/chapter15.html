@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 9 Mathematics Chapter 15 - Probability | EduGPT</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5fb;color:#202b3c;line-height:1.7}
+header{background:linear-gradient(135deg,#173b75,#2878c7);color:white;padding:25px 16px;text-align:center}
+header h1{margin:0;font-size:25px}
+.container{max-width:900px;margin:auto;padding:15px}
+.card{background:white;padding:17px;margin:15px 0;border-radius:12px;box-shadow:0 2px 9px #00000012}
+h2{color:#185da8;font-size:21px;border-bottom:2px solid #e4edf8;padding-bottom:7px}
+h3{color:#245b91;font-size:17px}
+.question{padding:12px;background:#f5f8fc;border-radius:8px;margin:10px 0}
+.formula{background:#eaf3ff;padding:13px;border-left:4px solid #2878c7;border-radius:6px}
+button{background:#1769b2;color:white;border:0;padding:10px 15px;border-radius:7px;cursor:pointer;margin:5px}
+.option{display:block;padding:5px}
+.answer{color:#16723c;font-weight:bold}
+footer{text-align:center;padding:20px;color:#65758b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>अध्याय 15 – प्रायिकता (Probability)</h1>
+<p>कक्षा 9 | गणित | बोर्ड परीक्षा की तैयारी</p>
+</header>
+
+<div class="container">
+
+<section class="card">
+<h2>1. परिभाषाएँ (Definitions)</h2>
+<h3>प्रायिकता (Probability)</h3>
+<p>किसी घटना के घटित होने की संभावना को प्रायिकता कहते हैं।</p>
+<h3>प्रयोग (Experiment)</h3>
+<p>किसी परिणाम को प्राप्त करने के लिए की जाने वाली क्रिया प्रयोग कहलाती है। जैसे सिक्का उछालना।</p>
+<h3>घटना (Event)</h3>
+<p>किसी प्रयोग से प्राप्त होने वाले परिणाम या परिणामों के समूह को घटना कहते हैं।</p>
+<h3>यादृच्छिक प्रयोग (Random Experiment)</h3>
+<p>ऐसा प्रयोग जिसका परिणाम पहले से निश्चित रूप से नहीं बताया जा सकता, यादृच्छिक प्रयोग कहलाता है।</p>
+<h3>प्रायोगिक प्रायिकता (Experimental Probability)</h3>
+<p>किसी घटना के घटित होने की संख्या और प्रयोगों की कुल संख्या के अनुपात को प्रायोगिक प्रायिकता कहते हैं।</p>
+</section>
+
+<section class="card">
+<h2>2. महत्वपूर्ण सूत्र</h2>
+<div class="formula">
+प्रायोगिक प्रायिकता =
+<br><br>
+घटना के घटित होने की संख्या / प्रयोगों की कुल संख्या
+<br><br>
+P(E) = n(E) / कुल प्रयोग
+</div>
+<ul>
+<li>प्रायिकता का मान 0 से 1 के बीच होता है।</li>
+<li>असंभव घटना की प्रायिकता 0 होती है।</li>
+<li>निश्चित घटना की प्रायिकता 1 होती है।</li>
+<li>प्रायिकता का कोई मात्रक नहीं होता।</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>3. हल किए गए उदाहरण</h2>
+<div class="question">
+<b>उदाहरण 1:</b> एक सिक्के को 50 बार उछाला गया। चित 28 बार आया। चित आने की प्रायोगिक प्रायिकता ज्ञात कीजिए।
+<p>कुल प्रयोग = 50</p>
+<p>चित आने की संख्या = 28</p>
+<p>P(चित) = 28/50 = 14/25</p>
+<b class="answer">उत्तर = 14/25</b>
+</div>
+<div class="question">
+<b>उदाहरण 2:</b> एक पासे को 60 बार फेंका गया। 6 अंक 10 बार आया। 6 आने की प्रायोगिक प्रायिकता ज्ञात कीजिए।
+<p>P(6) = 10/60 = 1/6</p>
+<b class="answer">उत्तर = 1/6</b>
+</div>
+<div class="question">
+<b>उदाहरण 3:</b> एक थैले से लाल गेंद 15 बार निकली और कुल 40 बार गेंद निकाली गई। लाल गेंद निकलने की प्रायिकता ज्ञात कीजिए।
+<p>P(लाल गेंद) = 15/40 = 3/8</p>
+<b class="answer">उत्तर = 3/8</b>
+</div>
+<div class="question">
+<b>उदाहरण 4:</b> किसी घटना की प्रायिकता 0 है। इसका क्या अर्थ है?
+<p class="answer">उत्तर: वह घटना असंभव है।</p>
+</div>
+</section>
+
+<section class="card">
+<h2>4. बहुविकल्पीय प्रश्न (20 MCQ)</h2>
+<p>सही विकल्प चुनें और अंत में उत्तर जाँचें।</p>
+<div id="mcqs"></div>
+<button onclick="checkMCQ()">उत्तर जाँचें</button>
+<button onclick="resetMCQ()">दोबारा हल करें</button>
+<p id="result"></p>
+</section>
+
+<section class="card">
+<h2>5. अति लघु उत्तरीय प्रश्न</h2>
+<div class="question">1. प्रायिकता किसे कहते हैं?</div>
+<div class="question">2. असंभव घटना की प्रायिकता कितनी होती है?</div>
+<div class="question">3. निश्चित घटना की प्रायिकता कितनी होती है?</div>
+<div class="question">4. प्रायिकता का न्यूनतम मान क्या है?</div>
+<div class="question">5. प्रायिकता का अधिकतम मान क्या है?</div>
+<div class="question">6. सिक्का उछालना किस प्रकार का प्रयोग है?</div>
+<div class="question">7. प्रायिकता का कोई मात्रक होता है या नहीं?</div>
+<div class="question">8. प्रायोगिक प्रायिकता का सूत्र लिखिए।</div>
+</section>
+
+<section class="card">
+<h2>6. लघु उत्तरीय प्रश्न</h2>
+<div class="question">1. यादृच्छिक प्रयोग को उदाहरण सहित समझाइए।</div>
+<div class="question">2. घटना किसे कहते हैं? एक उदाहरण दीजिए।</div>
+<div class="question">3. प्रायोगिक प्रायिकता क्या है?</div>
+<div class="question">4. असंभव घटना तथा निश्चित घटना में अंतर लिखिए।</div>
+<div class="question">5. किसी घटना के 20 बार घटित होने पर कुल 80 प्रयोग किए गए। उसकी प्रायोगिक प्रायिकता ज्ञात कीजिए।</div>
+</section>
+
+<section class="card">
+<h2>7. दीर्घ उत्तरीय प्रश्न</h2>
+<div class="question">1. प्रायोगिक प्रायिकता की परिभाषा लिखिए तथा इसका सूत्र उदाहरण सहित समझाइए।</div>
+<div class="question">2. एक सिक्के को 100 बार उछालने पर चित 55 बार आया। चित और पट आने की प्रायोगिक प्रायिकता ज्ञात कीजिए।</div>
+<div class="question">3. एक पासे को 120 बार फेंकने पर 1 अंक 18 बार आया। 1 अंक आने की प्रायोगिक प्रायिकता ज्ञात कीजिए।</div>
+<div class="question">4. प्रायिकता के मान की सीमा समझाइए। असंभव और निश्चित घटना के उदाहरण दीजिए।</div>
+</section>
+
+<section class="card">
+<h2>8. बोर्ड परीक्षा के महत्वपूर्ण प्रश्न</h2>
+<ol>
+<li>प्रायिकता की परिभाषा एवं सूत्र लिखिए।</li>
+<li>प्रायोगिक प्रायिकता क्या है?</li>
+<li>असंभव घटना और निश्चित घटना की प्रायिकता लिखिए।</li>
+<li>एक सिक्के को 80 बार उछालने पर चित 45 बार आया। चित आने की प्रायोगिक प्रायिकता ज्ञात कीजिए।</li>
+<li>एक पासे को 90 बार फेंकने पर 3 अंक 15 बार आया। 3 अंक आने की प्रायोगिक प्रायिकता ज्ञात कीजिए।</li>
+<li>प्रायिकता का मान किस सीमा के बीच होता है?</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>9. अभ्यास प्रश्न</h2>
+<div class="question">1. एक सिक्के को 40 बार उछालने पर पट 18 बार आया। पट आने की प्रायिकता ज्ञात कीजिए।</div>
+<div class="question">2. एक पासे को 100 बार फेंकने पर 5 अंक 20 बार आया। 5 अंक आने की प्रायिकता ज्ञात कीजिए।</div>
+<div class="question">3. एक घटना 25 बार घटित हुई और कुल प्रयोग 50 हुए। उसकी प्रायिकता ज्ञात कीजिए।</div>
+<div class="question">4. किसी घटना की प्रायिकता 1 है। घटना कैसी होगी?</div>
+<div class="question">5. किसी घटना की प्रायिकता 0 है। घटना कैसी होगी?</div>
+</section>
+
+<section class="card">
+<h2>10. अभ्यास प्रश्नों के उत्तर</h2>
+<ol>
+<li>18/40 = <b>9/20</b></li>
+<li>20/100 = <b>1/5</b></li>
+<li>25/50 = <b>1/2</b></li>
+<li><b>निश्चित घटना</b></li>
+<li><b>असंभव घटना</b></li>
+</ol>
+</section>
+
+<section class="card">
+<h2>11. त्वरित पुनरावृत्ति</h2>
+<ul>
+<li>प्रायिकता = घटना के घटित होने की संभावना।</li>
+<li>प्रायोगिक प्रायिकता = घटना के घटित होने की संख्या / कुल प्रयोग।</li>
+<li>असंभव घटना = 0</li>
+<li>निश्चित घटना = 1</li>
+<li>प्रायिकता की सीमा = 0 से 1</li>
+</ul>
+</section>
+
+</div>
+
+<footer>
+<p>EduGPT | Class 9 Mathematics</p>
+<p>अच्छी तैयारी करें और नियमित अभ्यास करें।</p>
+</footer>
+
+<script>
+const questions = [
+{q:"प्रायिकता किसे कहते हैं?",o:["लंबाई","घटना की संभावना","क्षेत्रफल","आयतन"],a:1},
+{q:"असंभव घटना की प्रायिकता है:",o:["0","1","2","1/2"],a:0},
+{q:"निश्चित घटना की प्रायिकता है:",o:["0","1","1/2","-1"],a:1},
+{q:"प्रायिकता का मान होता है:",o:["0 से 1 के बीच","1 से 10 के बीच","हमेशा 2","हमेशा ऋणात्मक"],a:0},
+{q:"सिक्का उछालना है:",o:["यादृच्छिक प्रयोग","निश्चित घटना","असंभव घटना","इनमें से कोई नहीं"],a:0},
+{q:"प्रायिकता का मात्रक होता है:",o:["मीटर","सेकंड","कोई मात्रक नहीं","किलोग्राम"],a:2},
+{q:"घटना 10 बार हुई और कुल प्रयोग 20 हैं। प्रायिकता है:",o:["1/4","1/2","2","1"],a:1},
+{q:"प्रायोगिक प्रायिकता का आधार है:",o:["अवलोकन","कल्पना मात्र","लंबाई","वजन"],a:0},
+{q:"50 प्रयोगों में घटना 0 बार हुई। प्रायिकता है:",o:["0","1","50","1/2"],a:0},
+{q:"30 प्रयोगों में घटना 30 बार हुई। प्रायिकता है:",o:["0","1","1/3","3"],a:1},
+{q:"एक सामान्य पासे में कुल कितने अंक होते हैं?",o:["4","5","6","8"],a:2},
+{q:"एक सिक्के के उछाल में संभावित परिणाम हैं:",o:["चित और पट","केवल चित","केवल पट","तीन परिणाम"],a:0},
+{q:"घटना 5 बार हुई और कुल प्रयोग 25 हैं। प्रायिकता है:",o:["1/5","5","1/2","1"],a:0},
+{q:"प्रायिकता का अधिकतम मान है:",o:["0","1","2","10"],a:1},
+{q:"प्रायिकता का न्यूनतम मान है:",o:["0","1","-1","2"],a:0},
+{q:"यादृच्छिक प्रयोग का परिणाम:",o:["पहले से निश्चित नहीं होता","हमेशा समान होता","कभी बदलता नहीं","हमेशा शून्य होता"],a:0},
+{q:"घटना 12 बार हुई और कुल प्रयोग 60 हैं। प्रायिकता है:",o:["1/5","1/2","1/3","2"],a:0},
+{q:"यदि घटना असंभव है तो प्रायिकता है:",o:["1","0","1/2","2"],a:1},
+{q:"यदि घटना निश्चित है तो प्रायिकता है:",o:["0","1","1/4","-1"],a:1},
+{q:"प्रायिकता का कोई मात्रक क्यों नहीं होता?",o:["यह अनुपात है","यह लंबाई है","यह भार है","यह समय है"],a:0}
+];
+
+const mcqs = document.getElementById("mcqs");
+
+function renderMCQ(){
+mcqs.innerHTML="";
+questions.forEach((q,i)=>{
+let div=document.createElement("div");
+div.className="question";
+let html="<b>"+(i+1)+". "+q.q+"</b>";
+q.o.forEach((option,j)=>{
+html+='<label class="option"><input type="radio" name="q'+i+'" value="'+j+'"> '+String.fromCharCode(65+j)+". "+option+"</label>";
+});
+div.innerHTML=html;
+mcqs.appendChild(div);
+});
+}
+
+function checkMCQ(){
+let score=0,attempted=0;
+questions.forEach((q,i)=>{
+let selected=document.querySelector('input[name="q'+i+'"]:checked');
+if(selected){
+attempted++;
+if(Number(selected.value)===q.a)score++;
+}
+});
+document.getElementById("result").innerHTML=
+"आपका स्कोर: "+score+" / 20<br>हल किए गए प्रश्न: "+attempted+" / 20";
+}
+
+function resetMCQ(){
+renderMCQ();
+document.getElementById("result").innerHTML="";
+}
+
+renderMCQ();
+</script>
+
+</body>
+</html>
