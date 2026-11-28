@@ -350,7 +350,11 @@ if(id==="math" && currentClass===9){
     <h2>कक्षा 9 गणित – सभी अध्याय</h2>
 
     <ol>
-      <li><b>Number Systems</b> – संख्या पद्धति</li>
+      <li>
+  <button onclick="showChapter(1)">
+    Number Systems – संख्या पद्धति
+  </button>
+</li>
       <li><b>Polynomials</b> – बहुपद</li>
       <li><b>Coordinate Geometry</b> – निर्देशांक ज्यामिति</li>
       <li><b>Linear Equations in Two Variables</b> – दो चरों वाले रैखिक समीकरण</li>
@@ -369,7 +373,48 @@ if(id==="math" && currentClass===9){
   `;
 }
 }
+function showChapter(chapter){
+  if(chapter===1){
+    document.getElementById("studyDescription").innerHTML = `
+      <h2>Chapter 1: Number Systems</h2>
+      <h3>संख्या पद्धति</h3>
 
+      <h3>1. Natural Numbers (प्राकृतिक संख्याएँ)</h3>
+      <p>Counting numbers को Natural Numbers कहते हैं।</p>
+      <p>उदाहरण: 1, 2, 3, 4, 5...</p>
+
+      <h3>2. Whole Numbers (पूर्ण संख्याएँ)</h3>
+      <p>Natural Numbers और Zero को Whole Numbers कहते हैं।</p>
+      <p>उदाहरण: 0, 1, 2, 3, 4...</p>
+
+      <h3>3. Integers (पूर्णांक)</h3>
+      <p>ऋणात्मक संख्याएँ, शून्य और धनात्मक संख्याएँ Integers हैं।</p>
+      <p>उदाहरण: -3, -2, -1, 0, 1, 2, 3</p>
+
+      <h3>4. Rational Numbers (परिमेय संख्याएँ)</h3>
+      <p>जो संख्या p/q के रूप में लिखी जा सके, जहाँ q शून्य न हो।</p>
+      <p>उदाहरण: 1/2, 3/4, -5/2</p>
+
+      <h3>5. Irrational Numbers (अपरिमेय संख्याएँ)</h3>
+      <p>जिन्हें p/q के रूप में नहीं लिखा जा सकता।</p>
+      <p>उदाहरण: √2, √3, π</p>
+
+      <h2>Important Questions</h2>
+      <ol>
+        <li>Natural Numbers की परिभाषा लिखिए।</li>
+        <li>Whole Numbers क्या हैं?</li>
+        <li>Integers के उदाहरण दीजिए।</li>
+        <li>Rational और Irrational Numbers में अंतर बताइए।</li>
+        <li>क्या √2 एक Irrational Number है?</li>
+      </ol>
+
+      <h2>MCQ Practice</h2>
+      <p>1. निम्न में से Natural Number कौन-सी है?</p>
+      <p>(A) -2 &nbsp; (B) 0 &nbsp; (C) 3 &nbsp; (D) -5</p>
+      <p>उत्तर: (C) 3</p>
+    `;
+  }
+}
 function searchItems(){
   const q=document.getElementById("search").value.toLowerCase();
 
