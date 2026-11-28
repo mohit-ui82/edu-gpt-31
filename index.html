@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDU-GPT 3.1 | Study App</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#f4f5fb;
+  color:#20243a;
+}
+header{
+  background:linear-gradient(120deg,#5428bb,#8955e9);
+  color:white;padding:24px 18px;
+  border-radius:0 0 25px 25px;
+}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold}
+.tag{font-size:12px;opacity:.85;margin-top:6px}
+.hero{margin-top:28px}
+.hero h2{font-size:25px;margin-bottom:8px}
+.hero p{font-size:14px;opacity:.9}
+main{padding:18px;max-width:850px;margin:auto}
+.search{
+  width:100%;padding:15px;border:0;
+  border-radius:13px;background:white;
+  box-shadow:0 3px 15px #0000000c;
+  font-size:15px;outline:none;margin-bottom:22px;
+}
+.section-title{font-size:19px;margin:20px 0 13px}
+.classes{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.class-card{
+  padding:20px;border-radius:17px;
+  color:white;cursor:pointer;
+  background:linear-gradient(135deg,#2865d9,#59a5f5);
+  box-shadow:0 5px 15px #00000012;
+}
+.class-card:nth-child(2){
+  background:linear-gradient(135deg,#7b35cb,#b17bf5);
+}
+.class-card h3{font-size:22px;margin-bottom:7px}
+.class-card p{font-size:12px}
+.subjects{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.subject{
+  background:white;padding:17px 12px;
+  border-radius:15px;cursor:pointer;
+  border:1px solid #eee;
+  box-shadow:0 3px 12px #00000008;
+}
+.subject .emoji{font-size:25px}
+.subject h3{font-size:15px;margin-top:10px}
+.subject p{font-size:12px;color:#777;margin-top:5px}
+.panel{
+  background:white;border-radius:17px;
+  padding:18px;margin-top:17px;
+  box-shadow:0 3px 15px #00000009;
+}
+button{
+  border:0;padding:11px 15px;
+  border-radius:10px;cursor:pointer;
+  background:#7041d5;color:white;
+  font-size:14px;margin:5px 3px 5px 0;
+}
+.back{background:#e9e2fa;color:#5528a7}
+.chapter{
+  padding:14px;background:#f7f5fc;
+  border-radius:11px;margin-top:10px;
+  cursor:pointer;font-size:14px;
+}
+.chapter:hover{background:#eee7ff}
+.hidden{display:none}
+.content{
+  line-height:1.7;font-size:15px;
+  margin-top:15px;white-space:pre-wrap;
+}
+.option{
+  display:block;width:100%;text-align:left;
+  background:#f0ecfa;color:#30234d;
+  margin:9px 0;
+}
+.option:hover{background:#ded2fa}
+footer{text-align:center;padding:25px;color:#888;font-size:12px}
+@media(min-width:600px){
+  .subjects{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="top">
+    <div>
+      <div class="logo">🎓 EDU-GPT 3.1</div>
+      <div class="tag">YOUR SMART LEARNING PARTNER</div>
+    </div>
+    <div>📚</div>
+  </div>
+  <div class="hero">
+    <h2>Hello, Student! 👋</h2>
+    <p>Learn better. Practice smarter. Achieve more.</p>
+  </div>
+</header>
+
+<main>
+
+<input class="search" id="search"
+placeholder="🔍 Search subjects, chapters..."
+oninput="searchItems()">
+
+<section id="home">
+  <h2 class="section-title">Choose Your Class</h2>
+  <div class="classes">
+    <div class="class-card" onclick="selectClass(9)">
+      <h3>Class 9</h3>
+      <p>Bihar Board · Study Material</p>
+    </div>
+    <div class="class-card" onclick="selectClass(10)">
+      <h3>Class 10</h3>
+      <p>Bihar Board · Study Material</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Learning Features</h2>
+  <div class="subjects">
+    <div class="subject">
+      <div class="emoji">📖</div>
+      <h3>Chapter Notes</h3>
+      <p>Study chapter-wise</p>
+    </div>
+    <div class="subject">
+      <div class="emoji">❓</div>
+      <h3>Important Questions</h3>
+      <p>Prepare for exams</p>
+    </div>
+    <div class="subject">
+      <div class="emoji">📝</div>
+      <h3>MCQ Practice</h3>
+      <p>Test your knowledge</p>
+    </div>
+    <div class="subject">
+      <div class="emoji">🎯</div>
+      <h3>Self Learning</h3>
+      <p>Improve every day</p>
+    </div>
+  </div>
+</section>
+
+<section id="subjectsPage" class="hidden">
+  <button class="back" onclick="goHome()">← Back</button>
+  <h2 class="section-title" id="classTitle"></h2>
+  <div class="subjects" id="subjectList"></div>
+</section>
+
+<section id="chapterPage" class="hidden">
+  <button class="back" onclick="showSubjects()">← Subjects</button>
+  <h2 class="section-title" id="subjectTitle"></h2>
+  <div id="chapterList"></div>
+</section>
+
+<section id="studyPage" class="hidden">
+  <button class="back" onclick="showChapters()">← Chapters</button>
+  <h2 class="section-title" id="studyTitle"></h2>
+  <div class="panel">
+    <h3>📖 Chapter Notes</h3>
+    <div class="content" id="notes">
+      Study notes will be added here.
+    </div>
+  </div>
+  <div class="panel">
+    <h3>❓ Important Questions</h3>
+    <div class="content" id="questions">
+      Important questions will be added here.
+    </div>
+  </div>
+  <div class="panel">
+    <h3>📝 Practice MCQ</h3>
+    <div id="quiz"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  EDU-GPT 3.1 · Learn Today, Lead Tomorrow 🚀
+</footer>
+
+<script>
+const subjects=[
+  {name:"Mathematics",icon:"📐"},
+  {name:"Science",icon:"🔬"},
+  {name:"Social Science",icon:"🌍"},
+  {name:"Hindi",icon:"📚"},
+  {name:"English",icon:"🔤"}
+];
+
+const chapters={
+  "Mathematics":["Number System","Polynomials","Coordinate Geometry","Linear Equations","Geometry"],
+  "Science":["Matter and Its Nature","Atoms and Molecules","Motion","Force and Laws of Motion","Life Processes"],
+  "Social Science":["History","Geography","Political Science","Economics"],
+  "Hindi":["गद्य खंड","पद्य खंड","व्याकरण","लेखन"],
+  "English":["Prose","Poetry","Grammar","Writing"]
+};
+
+let currentClass=9;
+let currentSubject="";
+let currentChapter="";
+
+function hideAll(){
+  ["home","subjectsPage","chapterPage","studyPage"].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
+  });
+}
+
+function goHome(){
+  hideAll();
+  document.getElementById("home").classList.remove("hidden");
+}
+
+function selectClass(n){
+  currentClass=n;
+  showSubjects();
+}
+
+function showSubjects(){
+  hideAll();
+  document.getElementById("subjectsPage").classList.remove("hidden");
+  document.getElementById("classTitle").innerText="Class "+currentClass+" Subjects";
+  document.getElementById("subjectList").innerHTML=subjects.map(s=>
+    `<div class="subject" onclick="selectSubject('${s.name}')">
+      <div class="emoji">${s.icon}</div>
+      <h3>${s.name}</h3>
+      <p>View chapters →</p>
+    </div>`
+  ).join("");
+}
+
+function selectSubject(name){
+  currentSubject=name;
+  hideAll();
+  document.getElementById("chapterPage").classList.remove("hidden");
+  document.getElementById("subjectTitle").innerText=name+" · Class "+currentClass;
+  document.getElementById("chapterList").innerHTML=
+    (chapters[name]||[]).map((ch,i)=>
+      `<div class="chapter" onclick="openChapter('${ch}')">
+        Chapter ${i+1}: ${ch} →
+      </div>`
+    ).join("");
+}
+
+function showChapters(){
+  selectSubject(currentSubject);
+}
+
+function openChapter(ch){
+  currentChapter=ch;
+  hideAll();
+  document.getElementById("studyPage").classList.remove("hidden");
+  document.getElementById("studyTitle").innerText=ch;
+  document.getElementById("notes").innerText=
+    "Welcome to "+ch+".\\n\\nClass: "+currentClass+
+    "\\nSubject: "+currentSubject+
+    "\\n\\nChapter notes will be added in the next content update.";
+  document.getElementById("questions").innerText=
+    "Important questions for "+ch+" will be added here.";
+  showQuiz();
+}
+
+function showQuiz(){
+  const quiz=document.getElementById("quiz");
+  quiz.innerHTML=`
+    <p><b>Practice question:</b></p>
+    <p>What should you do after studying a chapter?</p>
+    <button class="option" onclick="checkAnswer(this,false)">A. Never revise</button>
+    <button class="option" onclick="checkAnswer(this,true)">B. Practice questions and revise</button>
+    <button class="option" onclick="checkAnswer(this,false)">C. Ignore the chapter</button>
+    <p id="result"></p>
+  `;
+}
+
+function checkAnswer(btn,correct){
+  document.getElementById("result").innerText=
+    correct?"✅ Correct answer!":"❌ Try again!";
+}
+
+function searchItems(){
+  let q=document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll(".subject,.chapter").forEach(el=>{
+    el.style.display=el.innerText.toLowerCase().includes(q)?"":"none";
+  });
+}
+</script>
+
+</body>
+</html>
